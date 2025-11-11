@@ -1,0 +1,79 @@
+{
+    "users": [
+      {
+        "id": 1,
+        "name": "Saurabh Wani",
+        "email": "saurabhwani@example.com",
+        "username": "johndoe",
+        "address": {
+          "street": "123 Main St",
+          "city": "Springfield",
+          "zipcode": "62701"
+        },
+        "phone": "+1-555-1234",
+        "website": "https://johndoe.com",
+        "company": {
+          "name": "Doe Enterprises",
+          "catchPhrase": "Innovating the future",
+          "bs": "solutions-driven"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Vishal Patil",
+        "email": "vishalpatil@example.com",
+        "username": "janesmith",
+        "address": {
+          "street": "456 Oak Rd",
+          "city": "Shelbyville",
+          "zipcode": "62563"
+        },
+        "phone": "+1-555-5678",
+        "website": "https://janesmith.com",
+        "company": {
+          "name": "Smith Innovations",
+          "catchPhrase": "Pioneering progress",
+          "bs": "data-centric"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Rushikesh Charapale",
+        "email": "rushikeshcharapale@example.com",
+        "username": "alicej",
+        "address": {
+          "street": "789 Pine Ave",
+          "city": "Capitol City",
+          "zipcode": "63632"
+        },
+        "phone": "+1-555-9101",
+        "website": "https://alicejohnson.com",
+        "company": {
+          "name": "Johnson Technologies",
+          "catchPhrase": "Empowering connections",
+          "bs": "cloud-integrated"
+        }
+      }
+    ],
+    "posts": [
+      {
+        "id": 1,
+        "userId": 1,
+        "title": "Welcome to my blog!",
+        "body": "This is my first post. Stay tuned for more exciting updates."
+      },
+      {
+        "id": 2,
+        "userId": 2,
+        "title": "My first tech project",
+        "body": "Here’s a sneak peek into the project I’ve been working on. It’s going to revolutionize the industry!"
+      },
+      {
+        "id": 3,
+        "userId": 3,
+        "title": "Life in the fast lane",
+        "body": "I’m excited to share my experiences and tips for living a productive and balanced life."
+      }
+    ]
+  }
+  
