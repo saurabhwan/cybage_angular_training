@@ -1,0 +1,11 @@
+{
+  "name": "4_javascript_exercises",
+  "version": "1.0.0",
+  "description": "to practise javascript concepts",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Saurabh Wani",
+  "license": "ISC"
+}

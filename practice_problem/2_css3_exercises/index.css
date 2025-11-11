@@ -1,0 +1,98 @@
+* {
+    box-sizing: border-box;
+}
+
+.flex-container {
+    display: flex;
+    flex-direction: row;
+    background-color: blue;
+    justify-content: center;
+    align-content: space-between;
+
+    li{    
+        list-style-type: none;       
+        margin: auto;
+        padding: 10px;
+        border: 1px solid red;
+
+        a {
+            color: aliceblue;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: rgb(12, 12, 12);            
+            text-decoration: underline;
+        }
+    } 
+}
+
+
+.grid-container{
+    background-color: antiquewhite;
+    display: grid;
+    grid-template-columns: repeat(3,auto);
+    grid-template-rows: repeat(2,200px);
+    column-gap: normal;
+
+    div{
+        background-color: rgba(180, 115, 17, 0.445);
+        margin: 20px;
+        padding:20px;
+        border: 1px solid black;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    
+    .grid-container{
+        background-color: rgba(212, 136, 36, 0.37);
+        display: grid;
+        grid-template-columns: auto;
+        grid-template-rows: auto;
+        column-gap: normal;
+
+        div {
+            background-color: rgba(238, 191, 122, 0.945);
+            margin: 5px;
+            padding:5px;
+            border: 1px solid black;
+            text-align: center;
+        }
+    }
+}
+
+.loading-spinner-container{
+    margin: 100px;
+    padding: auto;
+}
+
+@keyframes spinner {
+    0% {
+        transform: rotate(0deg);    
+    } 
+    25% {
+        transform: rotate(90deg);    
+    }
+    50% {
+        transform: rotate(180deg);    
+    }
+    75% {
+        transform: rotate(270deg);    
+    }
+    100% {
+        transform: rotate(360deg)
+    }
+}
+
+div.loading-spinner {
+    justify-self: center;
+    padding: 10px;
+    border-top:6px solid rgb(97, 98, 105) ;
+    border-top-right-radius: 100% ;
+    border-top-left-radius: 100% ;
+    width: 150px;
+    height: 150px;  
+    animation: spinner .75s linear infinite ;      
+}

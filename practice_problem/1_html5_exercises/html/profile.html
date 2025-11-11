@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #4446b3;
+            color: white;
+            padding: 1rem;
+        }
+
+        nav {
+
+            ul {
+                list-style: none;
+                padding: 0;
+            }
+            
+            ul li {
+                display: inline;
+                margin-right: 20px;
+            }
+            ul li a {
+                color: white;
+                text-decoration: none;
+            }
+        }
+        
+        main {
+            padding: 20px;
+        }
+
+        #about {            
+           
+            div{
+                display: flex;
+                flex-direction: row;
+
+                .profile-image { 
+                    display: block;          
+                    width: 100%;             
+                    height: auto;            
+                    min-width: 100px;        
+                    max-width: 150px;        
+                    object-fit: contain;                                   
+                    margin: 20px;
+                    border-radius: 50%;
+                }
+                
+                div{
+                    display :inline-flex;
+                    flex-direction: column ;
+                    
+                    p{
+                        margin-bottom: 0;
+                    }
+                }
+                
+            }           
+        }
+        
+        footer {
+            display: flex;
+            flex-direction: column;
+            background-color: #4446b3;
+            color: white;           
+            padding: 1rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-height: 100px;
+
+            div{
+                display: flex;
+                margin: 0;
+                padding: 0;
+
+                p{                    
+                    margin: 0;
+                    margin-right: 20px;
+                }
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Saurabh Wani</h1>
+        <nav>
+            <ul>
+                <li><a href="#">Profile</a></li>
+                <li><a href="/html/media.html">Media</a></li>
+                <li><a href="/html/registration.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="about">
+            <h2>About Me</h2>
+            <div>
+                <img src="/img/placeholder.png" alt="Profile Picture" class="profile-image">
+                <div>
+                    <p>
+                        I'm a fullstack web developer primarily working on .Net Core & related technologies. 
+                        I prefer Angular as client side framework for building well structured and interactive frontends.                
+                    </p>
+                    <p>
+                        I am passionate about creating functional websites with well thought architecture. 
+                        I have over 3 years of experience in backend-end development and 
+                        am here to brush-up on my angular developement skills & practices.
+                    </p>
+                </div>                
+            </div>            
+        </section>
+
+        <section id="hobbies">
+            <h2>My Hobbies</h2>
+            <ul>
+                <li>Trekking</li>
+                <li>Biking</li>
+                <li>Reading Science Fiction</li>               
+            </ul>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <h3>Contact Information</h3>
+        <div>
+            <p>Email: saurabhwan@cybage.com</p>
+            <p>Phone: 8275704894</p>
+            <p>Location: CT2-07-9266B</p>
+        </div>
+        
+    </footer>
+</body>
+</html>

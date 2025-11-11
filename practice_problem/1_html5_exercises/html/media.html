@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Elements</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .media-container {
+            margin: 20px 0;
+        }
+        video, audio {
+            max-width: 100%;
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <h1>Media elements integrated into the page.</h1>
+
+    <div class="media-container">
+        <h2>Video Example</h2>
+        <!-- Local Video Example -->
+        <h3>Local Video:</h3>
+        <video width="640" height="360" controls>
+            <source src="/media/sample-video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+        <!-- YouTube Video Example -->
+        <h3>YouTube Video:</h3>
+        <iframe width="640" height="360" 
+                src="https://www.youtube.com/watch?v=aG-utUqVrb0"
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+        </iframe>
+    </div>
+
+    <div class="media-container">
+        <h2>Audio Example</h2>
+        <audio controls>
+            <source src="/media/sample-audio.mp3" type="audio/mpeg">
+            <source src="/media/sample-audio.ogg" type="audio/ogg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>   
+</body>
+</html>
