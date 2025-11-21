@@ -1,0 +1,16 @@
+<div class="investment-details-container">
+    <h2>Investment Details</h2>
+    <div *ngIf="investment">
+        <p><strong>ID:</strong> {{ investment.id }}</p>
+        <p><strong>Name:</strong> {{ investment.name }}</p>
+        <p><strong>Type:</strong> {{ investment.type }}</p>
+        <p><strong>Amount:</strong> {{ investment.amount }}</p>
+        <p><strong>currentValue</strong> {{ investment.currentValue | currency}}</p>
+        <p><strong>Purchase Date:</strong> {{ investment.purchaseDate | date: 'mediumDate' }}</p>
+        <button (click)="goBack()">Back to Investments</button>
+    </div>
+    <div *ngIf="!investment">
+        <p>No investment details available.</p>
+    </div>
+
+</div>

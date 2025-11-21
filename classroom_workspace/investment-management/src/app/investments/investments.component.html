@@ -1,0 +1,40 @@
+<div class="investments-container">
+    <h2 style="color: blueviolet;">All My Investments</h2>
+    
+    <!-- <table>
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Purchase Date</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (investment of allMyInvestments; track investment) {
+                <tr class="investment-row">
+                  <td>{{ investment.id }}</td>
+                  <td>{{ investment.name }}</td>
+                  <td>{{ investment.amount | currency }}</td>
+                  <td>{{ investment.purchaseDate | date: 'mediumDate' }}</td>
+                  <td>{{ investment.type }}</td>
+                </tr>
+            } @empty {
+                <tr class="investment-row">
+                  <td colspan="4">No investments found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>    -->
+    <button (click)="goToCreateForm()">Add New Investment</button>
+
+    <div class="grid-container">
+        @for (inv of allMyInvestments; track inv) {
+            <div (click)="showDetails(inv.id)" class="grid-item">
+                <h4>{{ inv.name }}</h4>               
+            </div>
+        }
+    </div>
+</div>
+

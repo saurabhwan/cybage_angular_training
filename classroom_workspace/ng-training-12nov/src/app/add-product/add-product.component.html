@@ -1,0 +1,48 @@
+<h2>Add Product</h2>
+
+<form (ngSubmit)="submitForm()" class="form">
+
+    <div>
+      <label>Product ID</label>
+      <input type="number" [(ngModel)]="productElement.id" name="id" />
+    </div>
+  
+    <div>
+      <label>Name</label>
+      <input type="text" [(ngModel)]="productElement.name" name="name"/>
+    </div>
+  
+    <div>
+      <label>Description</label>
+      <textarea [(ngModel)]="productElement.description" name="description"></textarea>
+    </div>
+  
+    <div>
+      <label>Price</label>
+      <input type="number" [(ngModel)]="productElement.price" name="price" />
+    </div>
+  
+    <div>
+      <label>In Stock</label>
+      <input type="checkbox" [(ngModel)]="productElement.inStock" name="inStock" />
+    </div>
+  
+    <div>
+      <label>Category</label>
+      <input type="text" [(ngModel)]="productElement.category" name="category" />
+    </div>
+  
+    <div>
+      <label>Tags (comma-separated)</label>
+      <input type="text" [(ngModel)]="productElement.tags"name="tags" />
+    </div>
+  
+    <div>
+      <label>Created At</label>
+      <input type="datetime-local" [(ngModel)]="productElement.createdAt" name="Created" />
+    </div>
+  
+    <button type="submit">Submit</button>
+  
+  </form>
+  

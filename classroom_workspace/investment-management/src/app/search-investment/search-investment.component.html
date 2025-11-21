@@ -1,0 +1,16 @@
+<h1>Search Investment Id</h1>
+<form (ngSubmit)="onSearch()">
+  <label for="investmentId">Investment Id:</label>
+  <input type="number" id="investmentId" [(ngModel)]="investmentId" name="investmentName" required>
+  <button type="submit">Search</button>
+</form>
+
+<div *ngIf="foundInvestment">
+  <h2>Investment Details</h2>
+  <p><strong>ID:</strong> {{ foundInvestment.id }}</p>
+  <p><strong>Name:</strong> {{ foundInvestment.name }}</p>
+  <p><strong>Type:</strong> {{ foundInvestment.type }}</p>
+  <p><strong>Amount:</strong> {{ foundInvestment.amount }}</p>
+  <button (click)="updateInvestment()">Update</button>
+  <button (click)="deleteInvestment()">Delete</button>
+</div>

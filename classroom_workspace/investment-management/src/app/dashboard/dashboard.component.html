@@ -1,0 +1,16 @@
+<h1>Investment Dashboard</h1>
+ 
+<div class="cards-container">
+    <div id="total-investments" class="card">
+        <span>Total Investments:</span>
+        <div>{{ total_investments }}</div>
+    </div>
+    <div id="highest-investment-value" class="card">
+        <span>Highest Investment Value:</span>
+        <div>{{ highest_inv_value | currency : 'INR'}}</div>
+    </div>
+    <div id="preferred-investment-type" class="card">
+        <span>Preferred Investment Type:</span>
+        <div>{{ preferred_inv_type }}</div>
+    </div>    
+</div>

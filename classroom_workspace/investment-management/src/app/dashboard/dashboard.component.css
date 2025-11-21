@@ -1,0 +1,36 @@
+.cards-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+}
+
+.card{  
+    background-color: #d4d4ce;
+    border: 2px solid black;     
+    border-radius:3px;      
+    margin: 16px;
+    padding : 5px;
+    min-width : 200px;
+    height : 200px;
+    text-align: center;
+}
+
+.card:hover{
+    background-color: #b0b0a0;
+    cursor: pointer;
+}
+
+.card span{    
+    display: block;          
+    justify-self: center;
+    color: rgb(80, 81, 61);
+    font-size: medium;
+}
+
+.card div{    
+    font-size: 10px;
+    margin: 40px;
+    font-size: x-large;
+    color: #000000;
+}

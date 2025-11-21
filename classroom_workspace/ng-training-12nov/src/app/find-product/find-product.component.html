@@ -1,0 +1,38 @@
+<fieldset>
+    <legend>Find Product</legend>
+  
+    <form (ngSubmit)="findProduct()" #productForm="ngForm">
+  
+      <div>
+        <label for="productId">Product ID:</label>
+        <input 
+          type="number"
+          id="productId"
+          name="productId"
+          required
+          [(ngModel)]="productId"
+        />
+      </div>
+  
+      <button type="submit">Find Product</button>
+    </form>
+  
+    <div *ngIf="foundProduct">
+      <h3>Product Found:</h3>
+      <table>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Price</th>
+          <th>Description</th>
+        </tr>
+        <tr>
+          <td>{{ foundProduct.id }}</td>
+          <td>{{ foundProduct.name }}</td>
+          <td>{{ foundProduct.price | currency }}</td>
+          <td>{{ foundProduct.description }}</td>
+        </tr>
+      </table>           
+    </div>
+  </fieldset>
+  

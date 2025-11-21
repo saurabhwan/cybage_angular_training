@@ -1,0 +1,45 @@
+/* Header container */
+.app-header {
+    background: #1e293b; /* modern slate blue */
+    padding: 15px 25px;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  
+  /* Navigation bar layout */
+  .nav-bar {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+  }
+  
+  /* Navigation links */
+  .nav-bar a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 500;
+    transition: color 0.25s ease, border-bottom-color 0.25s ease;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+  }
+  
+  /* Hover effect */
+  .nav-bar a:hover {
+    color: #ffffff;
+    border-bottom-color: #38bdf8; /* light blue accent */
+  }
+  
+  /* Active link styling (works with routerLinkActive) */
+  .nav-bar a.active-link {
+    color: #ffffff;
+    border-bottom-color: #38bdf8;
+  }
+  
+  /* Page content area */
+  main {
+    padding: 20px;
+    max-width: 1100px;
+    margin: 25px auto;
+  }
+  

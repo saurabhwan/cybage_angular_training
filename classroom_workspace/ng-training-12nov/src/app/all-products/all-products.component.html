@@ -1,0 +1,8 @@
+<p>all-products</p>
+<button (click)="showAll()">Show all products</button>
+
+<ul>
+  <li *ngFor="let product of allProducts">
+    {{ product.name }} - {{ product.price | currency : 'USD' }} 
+  </li>
+</ul>

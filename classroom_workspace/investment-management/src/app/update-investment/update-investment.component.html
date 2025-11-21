@@ -1,0 +1,32 @@
+<form *ngIf="investmentToBeUpdated">
+  <div>
+    <label for="name">Name:</label>
+    <input id="name" [(ngModel)]="investmentToBeUpdated.name" name="name" />
+  </div>
+  <div>
+    <label for="type">Type:</label>
+    <select id="type" [(ngModel)]="investmentToBeUpdated.type" name="type">
+      <option [value]="'Stocks'">Stocks</option>
+      <option [value]="'Bonds'">Bonds</option>
+      <option [value]="'Gold'">Gold</option>
+      <option [value]="'Mutual Fund'">Mutual Fund</option>
+      <option [value]="'Equity'">Equity</option>
+      <option [value]="'FD'">FD</option>
+    </select>
+  </div>
+  <div>
+    <label for="amount">Amount:</label>
+    <input id="amount" type="number" [(ngModel)]="investmentToBeUpdated.amount" name="amount" />
+  </div>
+  <div>
+    <label for="purchaseDate">Purchase Date:</label>
+    <input id="purchaseDate" type="date" [(ngModel)]="investmentToBeUpdated.purchaseDate" name="purchaseDate" />
+  </div>
+  <div>
+    <label for="currentValue">Current Value:</label>
+    <input id="currentValue" type="number" [(ngModel)]="investmentToBeUpdated.currentValue" name="currentValue" />
+  </div>
+  <button type="button" (click)="updateInvestment()">Update Investment</button>
+</form>
+
+<!-- Ensure FormsModule is imported in the component -->

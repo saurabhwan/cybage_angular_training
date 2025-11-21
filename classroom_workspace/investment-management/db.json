@@ -1,0 +1,164 @@
+{
+  "investments": [
+    {
+      "id": "1",
+      "name": "HDFC Mutual Fund",
+      "type": "Mutual Fund",
+      "amount": 5000,
+      "purchaseDate": "2025-10-15",
+      "currentValue": 5200
+    },
+    {
+      "id": "2",
+      "name": "ICICI Prudential",
+      "type": "Mutual Fund",
+      "amount": 7500,
+      "purchaseDate": "2025-09-20",
+      "currentValue": 7300
+    },
+    {
+      "id": "3",
+      "name": "Reliance Industries",
+      "type": "Bonds",
+      "amount": 1504,
+      "purchaseDate": "2025-08-10",
+      "currentValue": 20000
+    },
+    {
+      "id": "4",
+      "name": "Tata Motors",
+      "type": "Equity",
+      "amount": 12000,
+      "purchaseDate": "2025-07-05",
+      "currentValue": 11800
+    },
+    {
+      "id": "5",
+      "name": "SBI Bond",
+      "type": "Debt",
+      "amount": 25000,
+      "purchaseDate": "2025-06-18",
+      "currentValue": 25500
+    },
+    {
+      "id": "7",
+      "name": "Infosys Ltd",
+      "type": "Equity",
+      "amount": 18000,
+      "purchaseDate": "2025-04-30",
+      "currentValue": 19000
+    },
+    {
+      "id": "8",
+      "name": "HDFC Corporate Bond",
+      "type": "Debt",
+      "amount": 30000,
+      "purchaseDate": "2025-03-15",
+      "currentValue": 31000
+    },
+    {
+      "id": "9",
+      "name": "Kotak Flexicap Fund",
+      "type": "Mutual Fund",
+      "amount": 8000,
+      "purchaseDate": "2025-02-28",
+      "currentValue": 8500
+    },
+    {
+      "id": "10",
+      "name": "Adani Enterprises",
+      "type": "Equity",
+      "amount": 22000,
+      "purchaseDate": "2025-01-12",
+      "currentValue": 21000
+    },
+    {
+      "id": "11",
+      "name": "LIC Bond",
+      "type": "Debt",
+      "amount": 15000,
+      "purchaseDate": "2024-12-05",
+      "currentValue": 15200
+    },
+    {
+      "id": "12",
+      "name": "Franklin India Fund",
+      "type": "Mutual Fund",
+      "amount": 6000,
+      "purchaseDate": "2024-11-19",
+      "currentValue": 5900
+    },
+    {
+      "id": "13",
+      "name": "Bharti Airtel",
+      "type": "Equity",
+      "amount": 17000,
+      "purchaseDate": "2024-10-10",
+      "currentValue": 17500
+    },
+    {
+      "id": "14",
+      "name": "ICICI Bond",
+      "type": "Debt",
+      "amount": 28000,
+      "purchaseDate": "2024-09-25",
+      "currentValue": 28500
+    },
+    {
+      "id": "15",
+      "name": "DSP Tax Saver Fund",
+      "type": "Mutual Fund",
+      "amount": 9000,
+      "purchaseDate": "2024-08-14",
+      "currentValue": 8800
+    },
+    {
+      "id": "16",
+      "name": "Wipro Ltd",
+      "type": "Equity",
+      "amount": 14000,
+      "purchaseDate": "2024-07-01",
+      "currentValue": 14500
+    },
+    {
+      "id": "17",
+      "name": "Tata Bond",
+      "type": "Debt",
+      "amount": 35000,
+      "purchaseDate": "2024-06-20",
+      "currentValue": 36000
+    },
+    {
+      "id": "18",
+      "name": "Nippon India Fund",
+      "type": "Mutual Fund",
+      "amount": 11000,
+      "purchaseDate": "2024-05-05",
+      "currentValue": 11500
+    },
+    {
+      "id": "19",
+      "name": "HCL Technologies",
+      "type": "Equity",
+      "amount": 20000,
+      "purchaseDate": "2024-04-18",
+      "currentValue": 19800
+    },
+    {
+      "id": "20",
+      "name": "IDFC Bond",
+      "type": "Debt",
+      "amount": 40000,
+      "purchaseDate": "2024-03-10",
+      "currentValue": 41000
+    },
+    {
+      "id": "89",
+      "name": "New Stock",
+      "type": "Gold",
+      "amount": 60,
+      "purchaseDate": "2025-11-20",
+      "currentValue": 7894560465
+    }
+  ]
+}

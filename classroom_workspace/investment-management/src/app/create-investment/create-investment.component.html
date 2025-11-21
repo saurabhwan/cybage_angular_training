@@ -1,0 +1,55 @@
+<div class="form-container">
+    <h2>Add New Investment</h2>
+  
+    <form [formGroup]="investmentForm" (ngSubmit)="onSubmit()">
+  
+      <div class="form-field">
+        <label for="id">ID</label>
+        <input id="id" type="number" formControlName="id" />
+      </div>
+  
+      <div class="form-field">
+        <label for="name">Name</label>
+        <input id="name" type="text" formControlName="name" />
+      </div>
+  
+      <div class="form-field">        
+        <label for="type">Type</label>
+        <select formControlName="type">
+           
+          <option value="Stocks">Stocks</option>
+          <option value="Bonds">Bonds</option>
+          <option value="Gold">Gold</option>
+          <option value="Mutual Fund">Mutual Fund</option>
+          <option value="FD">Fixed Deposit</option>         
+        </select>
+      </div>
+  
+      <div class="form-field">
+        <label for="amount">Amount</label>
+        <input id="amount" type="number" formControlName="amount" />
+      </div>
+  
+      <div class="form-field">
+        <label for="purchaseDate">Purchase Date</label>
+        <input id="purchaseDate" type="date" formControlName="purchaseDate" />
+      </div>
+  
+      <div class="form-field">
+        <label for="currentValue">Current Value</label>
+        <input id="currentValue" type="number" formControlName="currentValue" />
+      </div>
+  
+      <button type="submit" class="submit-btn">Add Investment</button>
+      
+      <div *ngIf="investmentForm.invalid && (investmentForm.dirty || investmentForm.touched)" class="error-messages">
+        <div *ngIf="investmentForm.get('id')?.errors?.['required']">ID is required.</div>
+        <div *ngIf="investmentForm.get('name')?.errors?.['required']">Name is required.</div>
+        <div *ngIf="investmentForm.get('amount')?.errors?.['required']">Amount is required.</div>
+        <div *ngIf="investmentForm.get('purchaseDate')?.errors?.['required']">Purchase Date is required.</div>
+        <div *ngIf="investmentForm.get('currentValue')?.errors?.['required']">Current Value is required.</div>
+      </div>
+    </form>
+  </div>
+  
+<button (click)="backToInvestments()"></button>
