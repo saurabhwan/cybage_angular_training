@@ -1,0 +1,21 @@
+Employee Name: {{ randomName() }}
+<br>
+Age: {{ age() }}
+<br>
+<button (click)="changeName()">Randomize Name</button>
+<button (click)="incrementAge()">Increment Age</button>
+<hr>
+<br>
+Employee Details:
+<div>
+     Name: {{ emp().name }}   <br>
+     Email: {{ emp().email }}   <br>
+     Designation: {{ emp().designation }}   <br>
+     Salary: {{ emp().salary }}   <br> 
+</div>
+
+<input #newSalary type="number" placeholder="Enter Salary">
+<button (click)="updateSalary(+newSalary.value)">Update Employee Salary</button>
+
+
+Salary + 10% (Bonus): {{ salary_with_bonus() }}

@@ -1,0 +1,58 @@
+import { Movie } from "../models/Movie";
+
+export const movieList : Movie[] = [
+    {
+      id: 1,
+      name: 'Interstellar',
+      genre: 'Sci-Fi',
+      rating: 8.7,
+      ticketPrice: 280,
+      bookedSeats: 68,
+      availableSeats: 32,
+    },
+    {
+      id: 2,
+      name: 'The Dark Knight',
+      genre: 'Action',
+      rating: 9.0,
+      ticketPrice: 250,
+      bookedSeats: 82,
+      availableSeats: 18,
+    },
+    {
+      id: 3,
+      name: 'Inception',
+      genre: 'Sci-Fi',
+      rating: 8.8,
+      ticketPrice: 300,
+      bookedSeats: 55,
+      availableSeats: 45,
+    },
+    {
+      id: 4,
+      name: 'The Grand Budapest Hotel',
+      genre: 'Comedy',
+      rating: 8.1,
+      ticketPrice: 220,
+      bookedSeats: 42,
+      availableSeats: 58,
+    },
+    {
+      id: 5,
+      name: 'The Shawshank Redemption',
+      genre: 'Drama',
+      rating: 9.3,
+      ticketPrice: 240,
+      bookedSeats: 76,
+      availableSeats: 24,
+    },
+    {
+      id: 6,
+      name: 'Mad Max: Fury Road',
+      genre: 'Action',
+      rating: 8.1,
+      ticketPrice: 260,
+      bookedSeats: 48,
+      availableSeats: 52,
+    },
+  ]

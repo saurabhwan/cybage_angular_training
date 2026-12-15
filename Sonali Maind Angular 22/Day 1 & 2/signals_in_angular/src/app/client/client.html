@@ -1,0 +1,41 @@
+Client Details:
+<div>
+     Client ID: {{ client().Client_ID }}   <br>
+     Client Name: {{ client().Client_Name }}   <br>
+     Email: {{ client().Email }}   <br>
+     Company Name: {{ client().Company_Name }}   <br> 
+     Project Name: {{ client().Project_Name }}   <br> 
+     Budget: {{ client().Budget }}   <br>
+</div>  
+<hr>   
+<button (click)="setClientDetails()">Set Client Details</button> <br>
+
+New Budget: <input #newBudget type="number" placeholder="Enter Budget"> 
+<button (click)="updateClientBudget(newBudget.value)">Update Client Budget</button>
+
+<br>
+<hr>
+<br>
+
+All Client List:
+
+@for (clientDetail of clientService.getClientList()(); track clientDetail.Client_ID) {
+    <div>
+        Client ID: {{ clientDetail.Client_ID }}   <br>
+        Client Name: {{ clientDetail.Client_Name }}   <br>
+        
+    </div>  
+    <hr>
+}    
+
+Add New Client:
+<div>
+    Client ID: <input #clientId type="number" placeholder="Enter Client ID">
+    Client Name: <input #clientName type="text" placeholder="Enter Client Name">
+    Email: <input #email type="text" placeholder="Enter Email">
+    Company Name: <input #companyName type="text" placeholder="Enter Company Name">
+    Project Name: <input #projectName type="text" placeholder="Enter Project Name">
+    Budget: <input #budget type="number" placeholder="Enter Budget">
+    <button (click)="addClient(clientId.value, clientName.value, email.value, companyName.value, projectName.value, budget.value)">
+        Add Client</button>
+</div>

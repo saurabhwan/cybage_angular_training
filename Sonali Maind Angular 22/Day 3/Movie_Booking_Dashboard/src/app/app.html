@@ -1,0 +1,164 @@
+<main class="dashboard">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Cinema management</p>
+      <h1>Movie Booking & Revenue</h1>
+      <p class="subtitle">Monitor bookings, seat availability, and revenue in real time.</p>
+    </div>
+    <div class="live-indicator"><span></span> Live dashboard</div>
+  </header>
+
+  <section class="stats-grid" aria-label="Dashboard statistics">
+    <article class="stat-card">
+      <p>Highest ticket price</p>
+      <strong>{{ highestTicketPriceMovie()?.name ?? 'N/A' }}</strong>
+      <span>₹{{ highestTicketPriceMovie()?.ticketPrice ?? 0 }}</span>
+    </article>
+    <article class="stat-card">
+      <p>Most available seats</p>
+      <strong>{{ maximumAvailableSeatsMovie()?.name ?? 'N/A' }}</strong>
+      <span>{{ maximumAvailableSeatsMovie()?.availableSeats ?? 0 }} seats</span>
+    </article>
+    <article class="stat-card">
+      <p>Rating above 8</p>
+      <strong>{{ highRatedMovies().length }}</strong>
+      <span>movies</span>
+    </article>
+    <article class="stat-card">
+      <p>More than 50 booked</p>
+      <strong>{{ popularMovies().length }}</strong>
+      <span>movies</span>
+    </article>
+  </section>
+
+  <section class="panel controls-panel">
+    <div class="control">
+      <label for="search">Search movies</label>
+      <input
+        id="search"
+        type="search"
+        placeholder="Search by movie name..."
+        [value]="searchTerm()"
+        (input)="updateSearch($event)"
+      />
+    </div>
+    <div class="control">
+      <label for="genre">Filter by genre</label>
+      <select id="genre" [value]="selectedGenre()" (change)="updateGenre($event)">
+        <option value="All">All genres</option>
+        @for (genre of genres(); track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+    </div>
+    <div class="revenue-card">
+      <span>{{ selectedGenre() === 'All' ? 'Total' : selectedGenre() }} revenue</span>
+      <strong>₹{{ selectedGenreRevenue() }}</strong>
+    </div>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Movie list</h2>
+        <p>{{ visibleMovies().length }} showing</p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Movie</th>
+            <th>Genre</th>
+            <th>Rating</th>
+            <th>Ticket</th>
+            <th>Booked</th>
+            <th>Available</th>
+            <th>Revenue</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (movie of visibleMovies(); track movie.id) {
+            <tr>
+              <td><strong>{{ movie.name }}</strong></td>
+              <td><span class="genre-pill">{{ movie.genre }}</span></td>
+              <td><span class="rating">★ {{ movie.rating }}</span></td>
+              <td>₹{{ movie.ticketPrice }}</td>
+              <td>{{ movie.bookedSeats }}</td>
+              <td>
+                <span [class.sold-out]="movie.availableSeats === 0">
+                  {{ movie.availableSeats }}
+                </span>
+              </td>
+              <td>₹{{ movie.bookedSeats * movie.ticketPrice }}</td>
+              <td>
+                <div class="actions">
+                  <button
+                    class="book-button"
+                    type="button"
+                    [disabled]="movie.availableSeats === 0"
+                    (click)="bookMovie(movie.id)"
+                  >
+                    {{ movie.availableSeats === 0 ? 'Sold out' : 'Book seat' }}
+                  </button>
+                  <button
+                    class="remove-button"
+                    type="button"
+                    aria-label="Remove {{ movie.name }}"
+                    (click)="removeMovie(movie.id)"
+                  >
+                    Remove
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="8" class="empty-state">No movies match your filters.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel add-panel">
+    <div class="panel-heading">
+      <div>
+        <h2>Add a movie</h2>
+        <p>New entries appear in the dashboard immediately.</p>
+      </div>
+    </div>
+    <form (ngSubmit)="addMovie()" #movieForm="ngForm">
+      <div class="form-grid">
+        <label>
+          Movie name
+          <input name="name" [(ngModel)]="newMovie.name" required />
+        </label>
+        <label>
+          Genre
+          <input name="genre" [(ngModel)]="newMovie.genre" required />
+        </label>
+        <label>
+          Rating
+          <input name="rating" type="number" min="0" max="10" step="0.1" [(ngModel)]="newMovie.rating" required />
+        </label>
+        <label>
+          Ticket price
+          <input name="ticketPrice" type="number" min="0" [(ngModel)]="newMovie.ticketPrice" required />
+        </label>
+        <label>
+          Booked seats
+          <input name="bookedSeats" type="number" min="0" [(ngModel)]="newMovie.bookedSeats" required />
+        </label>
+        <label>
+          Available seats
+          <input name="availableSeats" type="number" min="0" [(ngModel)]="newMovie.availableSeats" required />
+        </label>
+      </div>
+      <button class="add-button" type="submit" [disabled]="movieForm.invalid">Add movie</button>
+    </form>
+  </section>
+</main>
