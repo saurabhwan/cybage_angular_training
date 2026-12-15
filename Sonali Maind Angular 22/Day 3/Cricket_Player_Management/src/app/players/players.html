@@ -1,0 +1,81 @@
+<table>
+    <thead>
+        <tr>
+            <th>Select</th>
+            <th>Name</th>
+            <th>Country</th>
+            <th>Role</th>
+            <th>Matches</th>
+            <th>Runs</th>
+            <th>Wickets</th>
+            <th>Balls Faced</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (player of playerManagementService.getPlayers()(); track player; let i = $index) {
+        
+            <tr (click)="togglePlayerSelection(player)">
+                <td>
+                    <input
+                        name="selectedPlayer"
+                        type="radio"
+                        [checked]="selectedPlayer() === player"
+                        (change)="togglePlayerSelection(player)"
+                    />
+                </td>
+                <td>{{ player.name }}</td>
+                <td>{{ player.country }}</td>
+                <td>{{ player.role }}</td>
+                <td>{{ player.matches }}</td>
+                <td>{{ player.runs }}</td>
+                <td>{{ player.wickets }}</td>
+                <td>{{ player.ballsFaced }}</td>
+                <td>                    
+                    <button (click)="deletePlayer(player);$event.stopPropagation()">Delete</button>
+                </td>
+            </tr>
+        
+    }
+    </tbody>
+</table>
+
+<hr><br>
+
+<h3>Selected Player :</h3> 
+@if (selectedPlayer(); as player) {
+    <div>
+        <p>Name: {{ player.name }}</p>
+        <p>Country: {{ player.country }}</p>
+        <p>Role: {{ player.role }}</p>
+        <p>Matches: {{ player.matches }}</p>
+        <p>Runs: {{ player.runs }}</p>
+        <p>Wickets: {{ player.wickets }}</p>
+        <p>Balls Faced: {{ player.ballsFaced }}</p>
+        <p>Total Runs: {{ totalRuns() }}</p>
+        <p>Performance Category: {{ performanceCategory() }}</p>
+        <p>Strike Rate: {{ strikeRate().toFixed(2) }}</p>
+    </div>
+} @else {
+    <p>No player selected.</p>
+}
+
+
+<h3>Add New Player :</h3>
+<form [formGroup]="newPlayerForm" (ngSubmit)="addNewPlayer()">
+    <label for="name">Name:</label>
+    <input type="text" id="name" name="name" formControlName="name">  
+    <label for="country">Country:</label>
+    <input type="text" id="country" name="country" formControlName="country">  
+    <label for="role">Role:</label>
+    <input type="text" id="role" name="role" formControlName="role">  
+    <label for="matches">Matches:</label>
+    <input type="number" id="matches" name="matches" formControlName="matches">  
+    <label for="runs">Runs:</label>
+    <input type="number" id="runs" name="runs" formControlName="runs">  
+    <label for="wickets">Wickets:</label>
+    <input type="number" id="wickets" name="wickets" formControlName="wickets">  
+    <label for="ballsFaced">Balls Faced:</label>
+    <input type="number" id="ballsFaced" name="ballsFaced" formControlName="ballsFaced">  
+    <button type="submit">Add Player</button>
+</form>

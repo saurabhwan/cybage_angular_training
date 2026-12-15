@@ -1,7 +1,7 @@
 import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Movie } from '../models/Movie';
-import { movieList } from '../Data/Movie_list';
+import { movieList } from '../data/Movie_list';
 
 
 @Component({
