@@ -1,0 +1,62 @@
+:host {
+  display: block;
+}
+
+.add-movie {
+  background: #ffffff;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.25rem 1rem rgb(15 23 42 / 8%);
+  padding: 1.5rem;
+}
+
+h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.4rem;
+  font: inherit;
+  padding: 0.65rem 0.75rem;
+}
+
+input:focus,
+select:focus {
+  border-color: #2563eb;
+  outline: 2px solid rgb(37 99 235 / 15%);
+}
+
+.error {
+  color: #b91c1c;
+  font-size: 0.875rem;
+}
+
+button {
+  background: #2563eb;
+  border: 0;
+  border-radius: 0.4rem;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+}
+
+button:hover {
+  background: #1d4ed8;
+}

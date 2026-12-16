@@ -9,7 +9,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
   styleUrls: ['./players.css'],
   templateUrl: './players.html'
 })
-export class Players implements OnInit {
+export class Players {
   playerManagementService = inject(PlayerManagement);  
   readonly selectedPlayer: WritableSignal<Player | null> = linkedSignal({
     source: () => this.playerManagementService.getPlayers()(),
@@ -27,7 +27,6 @@ export class Players implements OnInit {
   readonly totalRuns = linkedSignal(() => this.selectedPlayer()?.runs ?? 0);
   readonly runs = linkedSignal(() => this.selectedPlayer()?.runs ?? 0);
   readonly ballsFaced = linkedSignal(() => this.selectedPlayer()?.ballsFaced ?? 0);
-
   readonly performanceCategory = computed(() => {
     const runs = this.totalRuns();
 
@@ -85,20 +84,7 @@ export class Players implements OnInit {
     ])
   }) 
 
-  
-  ngOnInit() {
-        console.log('Players:', this.playerManagementService.getPlayers()());
-  }
-
-  deletePlayer(player: Player): void {
-    this.playerManagementService.deletePlayer(player);
-  }
-  
-  togglePlayerSelection(player: Player): void {
-    this.selectedPlayer.set(player);
-  }
-
-  addNewPlayer(): void {
+   addNewPlayer(): void {
     if (this.newPlayerForm.valid) {
       const newPlayer: Player = {
         name: this.newPlayerForm.value.name!,
@@ -111,5 +97,13 @@ export class Players implements OnInit {
       };
       this.playerManagementService.addPlayer(newPlayer);
     }
+  }  
+
+  deletePlayer(player: Player): void {
+    this.playerManagementService.deletePlayer(player);
   }
+  
+  togglePlayerSelection(player: Player): void {
+    this.selectedPlayer.set(player);
+  } 
 }

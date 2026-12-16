@@ -1,0 +1,38 @@
+<section class="movie-list" aria-labelledby="movie-list-heading">
+  <h2 id="movie-list-heading">Movie Collection</h2>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Movie name</th>
+          <th>Director</th>
+          <th>Genre</th>
+          <th>Release year</th>
+          <th>Rating</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (movie of movies(); track movie.movieId) {
+          <tr>
+            <td>{{ movie.movieName }}</td>
+            <td>{{ movie.director }}</td>
+            <td>{{ movie.genre }}</td>
+            <td>{{ movie.releaseYear }}</td>
+            <td>{{ movie.rating }}</td>
+            <td>
+              <button type="button" (click)="removeMovie(movie.movieId)">
+                Delete
+              </button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty-message">No movies found.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>
