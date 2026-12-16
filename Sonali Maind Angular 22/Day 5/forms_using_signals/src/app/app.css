@@ -1,0 +1,109 @@
+:host {
+  display: block;
+}
+
+.page-heading,
+.card-heading,
+.collection-heading,
+.form-footer,
+.movie-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-heading {
+  justify-content: flex-start;
+}
+
+.brand-mark,
+.movie-icon,
+.id-badge,
+.count-badge,
+.movie-id {
+  display: inline-block;
+}
+
+.subtitle,
+.form-note,
+.eyebrow,
+.success-message {
+  margin: 4px 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.field {
+  min-width: 0;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+button {
+  font: inherit;
+}
+
+input,
+select {
+  width: 100%;
+}
+
+.field-errors {
+  min-height: 16px;
+  font-size: 12px;
+}
+
+.form-card,
+.collection,
+.movie-row {
+  margin-top: 12px;
+}
+
+.collection {
+  border-top: 1px solid;
+  padding-top: 12px;
+}
+
+.movie-list {
+  display: grid;
+  gap: 8px;
+}
+
+.movie-row {
+  margin: 0;
+  justify-content: flex-start;
+  border: 1px solid;
+  padding: 8px;
+}
+
+.movie-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.movie-info h3,
+.movie-info p {
+  margin: 2px 0;
+}
+
+@media (max-width: 620px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-row,
+  .form-footer {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

@@ -1,0 +1,126 @@
+<main>
+  <h1>Movie registration</h1>
+
+  <h2>Movie details</h2>
+
+  <form (submit)="saveMovie($event)" novalidate>
+    <div class="form-grid">
+      <div class="field">
+        <label for="movieName">Movie name</label>
+        <input id="movieName" type="text" [formField]="movieForm.movieName">
+        @if ((movieForm.movieName().touched() || attemptedSubmit()) && movieForm.movieName().invalid()) {
+          @for (error of movieForm.movieName().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="directorName">Director name</label>
+        <input id="directorName" type="text" [formField]="movieForm.directorName">
+        @if ((movieForm.directorName().touched() || attemptedSubmit()) && movieForm.directorName().invalid()) {
+          @for (error of movieForm.directorName().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="genre">Genre</label>
+        <select id="genre" [formField]="movieForm.genre">
+          <option value="">Choose a genre</option>
+          @for (genre of genres; track genre) {
+            <option [value]="genre">{{ genre }}</option>
+          }
+        </select>
+        @if ((movieForm.genre().touched() || attemptedSubmit()) && movieForm.genre().invalid()) {
+          @for (error of movieForm.genre().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="language">Language</label>
+        <select id="language" [formField]="movieForm.language">
+          <option value="">Choose a language</option>
+          @for (language of languages; track language) {
+            <option [value]="language">{{ language }}</option>
+          }
+        </select>
+        @if ((movieForm.language().touched() || attemptedSubmit()) && movieForm.language().invalid()) {
+          @for (error of movieForm.language().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="releaseYear">Release year</label>
+        <input id="releaseYear" type="number" [formField]="movieForm.releaseYear">
+        @if ((movieForm.releaseYear().touched() || attemptedSubmit()) && movieForm.releaseYear().invalid()) {
+          @for (error of movieForm.releaseYear().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="rating">Rating</label>
+        <input id="rating" type="number" step="0.1" [formField]="movieForm.rating">
+        @if ((movieForm.rating().touched() || attemptedSubmit()) && movieForm.rating().invalid()) {
+          @for (error of movieForm.rating().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="ticketPrice">Ticket price</label>
+        <input id="ticketPrice" type="number" step="0.01" [formField]="movieForm.ticketPrice">
+        @if ((movieForm.ticketPrice().touched() || attemptedSubmit()) && movieForm.ticketPrice().invalid()) {
+          @for (error of movieForm.ticketPrice().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="duration">Duration (minutes)</label>
+        <input id="duration" type="number" [formField]="movieForm.duration">
+        @if ((movieForm.duration().touched() || attemptedSubmit()) && movieForm.duration().invalid()) {
+          @for (error of movieForm.duration().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+
+      <div class="field">
+        <label for="availableSeats">Available seats</label>
+        <input id="availableSeats" type="number" [formField]="movieForm.availableSeats">
+        @if ((movieForm.availableSeats().touched() || attemptedSubmit()) && movieForm.availableSeats().invalid()) {
+          @for (error of movieForm.availableSeats().errors(); track error.kind) {
+            <div>{{ error.message }}</div>
+          }
+        }
+      </div>
+    </div>
+
+    <button type="submit">Add movie</button>
+  </form>
+
+  @if (movies().length > 0) {
+    <h2>Added movies ({{ movies().length }})</h2>
+
+    @if (lastAddedId()) {
+      <p>Movie #{{ lastAddedId() }} added.</p>
+    }
+
+    @for (movie of movies(); track movie.movieId) {
+      <div>
+        <h3>{{ movie.movieName }}</h3>
+        <p>{{ movie.directorName }} - {{ movie.releaseYear }} - {{ movie.genre }} - {{ movie.language }}</p>
+      </div>
+    }
+  }
+</main>
