@@ -1,0 +1,111 @@
+<section class="catalogue-header">
+  <div>
+    <p class="eyebrow">Now showing</p>
+    <h1 class="page-heading">Find your next favourite</h1>
+    <p class="page-intro">
+      Browse the latest stories on the big screen and explore the details before you book.
+    </p>
+  </div>
+  <div class="catalogue-count" aria-label="Number of movies">
+    <strong>{{ visibleMovies().length }}</strong>
+    <span>{{ visibleMovies().length === 1 ? 'movie' : 'movies' }}</span>
+  </div>
+</section>
+
+<section class="filters surface" aria-labelledby="filters-heading">
+  <div class="filters-heading">
+    <div>
+      <h2 id="filters-heading">Refine your search</h2>
+      <p class="criteria" aria-live="polite">{{ criteriaText() }}</p>
+    </div>
+    <button class="clear-button" type="button" (click)="clearFilters()">Clear filters</button>
+  </div>
+
+  <div class="filter-controls">
+    <label>
+      Genre
+      <select
+        [value]="filters().genre"
+        (change)="updateFilter('genre', $event)"
+        aria-label="Filter by genre"
+      >
+        <option value="">All genres</option>
+        @for (genre of genres(); track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Language
+      <select
+        [value]="filters().language"
+        (change)="updateFilter('language', $event)"
+        aria-label="Filter by language"
+      >
+        <option value="">All languages</option>
+        @for (language of languages(); track language) {
+          <option [value]="language">{{ language }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      Sort by
+      <select
+        [value]="filters().sortBy"
+        (change)="updateFilter('sortBy', $event)"
+        aria-label="Sort movies"
+      >
+        <option value="">Recommended</option>
+        <option value="rating">Rating</option>
+        <option value="name">Movie name</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section class="movie-grid" aria-label="Movie catalogue">
+  @for (movie of visibleMovies(); track movie.id) {
+    <article class="movie-card surface">
+      <div class="poster" [attr.data-genre]="movie.genre">
+        <span class="poster-label">{{ movie.genre }}</span>
+        <span class="poster-number">{{ movie.id }}</span>
+        <span class="poster-title">{{ movie.name }}</span>
+      </div>
+      <div class="movie-content">
+        <div class="movie-heading">
+          <h2>{{ movie.name }}</h2>
+          <span class="rating" aria-label="Rating {{ movie.rating }} out of 10">
+            <span aria-hidden="true">★</span> {{ movie.rating }}
+          </span>
+        </div>
+        <p class="movie-meta">
+          <span>{{ movie.language }}</span>
+          <span aria-hidden="true">·</span>
+          <span>{{ movie.durationMinutes }} min</span>
+        </p>
+        <p class="movie-description">{{ movie.synopsis }}</p>
+        <div class="movie-actions">
+          <a class="button-link details-link" [routerLink]="['/movies', movie.id]">
+            View details <span aria-hidden="true">→</span>
+          </a>
+          <a
+            class="delete-link"
+            [routerLink]="['/movies', movie.id, 'delete']"
+            [queryParams]="currentQueryParams()"
+            [attr.aria-label]="'Delete ' + movie.name"
+            >Delete</a
+          >
+        </div>
+      </div>
+    </article>
+  } @empty {
+    <div class="empty-state surface">
+      <span class="empty-icon" aria-hidden="true">⌕</span>
+      <h2>No movies match those filters</h2>
+      <p>Try a different genre or language, or clear your filters to see every movie.</p>
+      <button class="button-link" type="button" (click)="clearFilters()">Show all movies</button>
+    </div>
+  }
+</section>

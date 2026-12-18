@@ -1,0 +1,170 @@
+<main class="page">
+  <h1>Cricket Player Management</h1>
+
+  <section class="form-card">
+    <h2>Register a Player</h2>
+    <form novalidate (submit)="onSubmit($event)">
+      <div class="form-grid">
+        <label for="player-name">
+          Player Name
+          <input id="player-name" type="text" [formField]="playerForm.playerName" />
+          @if (
+            (playerForm.playerName().touched() || submitted()) && playerForm.playerName().invalid()
+          ) {
+            <span class="error">{{ playerForm.playerName().errors()[0]?.message }}</span>
+          }
+        </label>
+
+        <label for="country">
+          Country
+          <input id="country" type="text" [formField]="playerForm.country" />
+          @if ((playerForm.country().touched() || submitted()) && playerForm.country().invalid()) {
+            <span class="error">{{ playerForm.country().errors()[0]?.message }}</span>
+          }
+        </label>
+
+        <label for="role">
+          Player Role
+          <select id="role" [formField]="playerForm.role">
+            <option value="">Select a role</option>
+            <option value="Batter">Batter</option>
+            <option value="Bowler">Bowler</option>
+            <option value="All-rounder">All-rounder</option>
+            <option value="Wicketkeeper">Wicketkeeper</option>
+          </select>
+          @if ((playerForm.role().touched() || submitted()) && playerForm.role().invalid()) {
+            <span class="error">{{ playerForm.role().errors()[0]?.message }}</span>
+          }
+        </label>
+
+        <label for="batting-style">
+          Batting Style
+          <select id="batting-style" [formField]="playerForm.battingStyle">
+            <option value="">Select a batting style</option>
+            <option value="Right-hand">Right-hand</option>
+            <option value="Left-hand">Left-hand</option>
+          </select>
+          @if (
+            (playerForm.battingStyle().touched() || submitted()) &&
+            playerForm.battingStyle().invalid()
+          ) {
+            <span class="error">{{ playerForm.battingStyle().errors()[0]?.message }}</span>
+          }
+        </label>
+
+        <label for="total-runs">
+          Total Runs
+          <input id="total-runs" type="number" [formField]="playerForm.totalRuns" />
+          @if (
+            (playerForm.totalRuns().touched() || submitted()) && playerForm.totalRuns().invalid()
+          ) {
+            <span class="error">{{ playerForm.totalRuns().errors()[0]?.message }}</span>
+          }
+        </label>
+
+        <label for="total-wickets">
+          Total Wickets
+          <input id="total-wickets" type="number" [formField]="playerForm.totalWickets" />
+          @if (
+            (playerForm.totalWickets().touched() || submitted()) &&
+            playerForm.totalWickets().invalid()
+          ) {
+            <span class="error">{{ playerForm.totalWickets().errors()[0]?.message }}</span>
+          }
+        </label>
+
+        <label for="jersey-number">
+          Jersey Number
+          <input id="jersey-number" type="number" [formField]="playerForm.jerseyNumber" />
+          @if (
+            (playerForm.jerseyNumber().touched() || submitted()) &&
+            playerForm.jerseyNumber().invalid()
+          ) {
+            <span class="error">{{ playerForm.jerseyNumber().errors()[0]?.message }}</span>
+          }
+        </label>
+      </div>
+
+      <button type="submit">Add Player</button>
+    </form>
+  </section>
+
+  <section class="players-card">
+    <h2>Registered Players</h2>
+    <p class="summary">Total players: {{ totalPlayers() }} | Combined runs: {{ combinedRuns() }}</p>
+    @if (players().length > 0) {
+      <div class="filters">
+        <label for="player-search">
+          Search by Name
+          <input
+            id="player-search"
+            type="search"
+            [value]="searchQuery()"
+            (input)="updateSearch($event)"
+          />
+        </label>
+
+        <label for="country-filter">
+          Filter by Country
+          <select
+            id="country-filter"
+            [value]="selectedCountry()"
+            (change)="updateCountryFilter($event)"
+          >
+            <option value="">All countries</option>
+            @for (country of countries(); track country) {
+              <option [value]="country">{{ country }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      @if (filteredPlayers().length > 0) {
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player ID</th>
+                <th>Player Name</th>
+                <th>Country</th>
+                <th>Role</th>
+                <th>Batting Style</th>
+                <th>Total Runs</th>
+                <th>Total Wickets</th>
+                <th>Jersey Number</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (player of filteredPlayers(); track player.playerId) {
+                <tr>
+                  <td>{{ player.playerId }}</td>
+                  <td>{{ player.playerName }}</td>
+                  <td>{{ player.country }}</td>
+                  <td>{{ player.role }}</td>
+                  <td>{{ player.battingStyle }}</td>
+                  <td>{{ player.totalRuns }}</td>
+                  <td>{{ player.totalWickets }}</td>
+                  <td>{{ player.jerseyNumber }}</td>
+                  <td>
+                    <button
+                      class="delete-button"
+                      type="button"
+                      (click)="deletePlayer(player.playerId)"
+                    >
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      } @else {
+        <p class="empty-message">No players match your search or country filter.</p>
+      }
+    } @else {
+      <p class="empty-message">No players have been registered yet.</p>
+    }
+  </section>
+</main>

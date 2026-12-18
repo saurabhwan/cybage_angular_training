@@ -1,0 +1,21 @@
+<header class="topbar">
+  <nav class="navigation" aria-label="Main navigation">
+    <a class="brand" routerLink="/" aria-label="CineScope home">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>CineScope</span>
+    </a>
+
+    <div class="navigation-links">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        ariaCurrentWhenActive="page"
+        >Home</a
+      >
+      <a routerLink="/movies" routerLinkActive="active" ariaCurrentWhenActive="page">Movies</a>
+      <a routerLink="/about" routerLinkActive="active" ariaCurrentWhenActive="page">About Us</a>
+      <a routerLink="/contact" routerLinkActive="active" ariaCurrentWhenActive="page">Contact Us</a>
+    </div>
+  </nav>
+</header>

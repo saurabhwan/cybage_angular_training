@@ -1,0 +1,45 @@
+<section class="confirmation surface">
+  @if (movie(); as selectedMovie) {
+    <div class="warning-icon" aria-hidden="true">!</div>
+    <p class="eyebrow">Please confirm</p>
+    <h1 class="page-heading">Delete this movie?</h1>
+    <p class="confirmation-copy">
+      You are about to remove <strong>{{ selectedMovie.name }}</strong> from the catalogue. This
+      action cannot be undone.
+    </p>
+
+    <dl class="movie-summary">
+      <div>
+        <dt>Movie ID</dt>
+        <dd>{{ selectedMovie.id }}</dd>
+      </div>
+      <div>
+        <dt>Genre</dt>
+        <dd>{{ selectedMovie.genre }}</dd>
+      </div>
+      <div>
+        <dt>Language</dt>
+        <dd>{{ selectedMovie.language }}</dd>
+      </div>
+    </dl>
+
+    @if (deleteError()) {
+      <p class="delete-error" role="alert">{{ deleteError() }}</p>
+    }
+
+    <div class="confirmation-actions">
+      <a class="cancel-button" routerLink="/movies" [queryParams]="queryParams()">Cancel</a>
+      <button class="confirm-button" type="button" (click)="confirmDelete()">Confirm delete</button>
+    </div>
+  } @else {
+    <div class="warning-icon" aria-hidden="true">?</div>
+    <p class="eyebrow">Movie unavailable</p>
+    <h1 class="page-heading">This movie cannot be deleted</h1>
+    <p class="confirmation-copy">
+      No movie with ID <strong>{{ movieId() }}</strong> is currently in the catalogue.
+    </p>
+    <a class="cancel-button" routerLink="/movies" [queryParams]="queryParams()">
+      Return to catalogue
+    </a>
+  }
+</section>

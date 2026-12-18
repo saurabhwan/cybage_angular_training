@@ -1,0 +1,65 @@
+@if (movie(); as selectedMovie) {
+  <a class="back-link" routerLink="/movies"><span aria-hidden="true">←</span> Back to catalogue</a>
+
+  <section class="detail-hero surface">
+    <div class="detail-poster" [attr.data-genre]="selectedMovie.genre">
+      <span>{{ selectedMovie.genre }}</span>
+      <strong>{{ selectedMovie.name }}</strong>
+      <small>Movie #{{ selectedMovie.id }}</small>
+    </div>
+    <div class="detail-copy">
+      <p class="eyebrow">Movie details</p>
+      <h1 class="page-heading">{{ selectedMovie.name }}</h1>
+      <div class="detail-facts">
+        <span>{{ selectedMovie.language }}</span>
+        <span>{{ selectedMovie.durationMinutes }} minutes</span>
+        <span class="detail-rating"
+          ><span aria-hidden="true">★</span> {{ selectedMovie.rating }} / 10</span
+        >
+      </div>
+      <p>{{ selectedMovie.synopsis }}</p>
+    </div>
+  </section>
+
+  <nav class="section-nav" aria-label="Movie details sections">
+    <a
+      [routerLink]="['/movies', selectedMovie.id]"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      ariaCurrentWhenActive="page"
+      >Overview</a
+    >
+    <a
+      [routerLink]="['/movies', selectedMovie.id, 'cast']"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >Cast</a
+    >
+    <a
+      [routerLink]="['/movies', selectedMovie.id, 'reviews']"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >Reviews</a
+    >
+    <a
+      [routerLink]="['/movies', selectedMovie.id, 'shows']"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      >Show timings</a
+    >
+  </nav>
+
+  <section class="section-content surface" aria-live="polite">
+    <router-outlet />
+  </section>
+} @else {
+  <section class="not-found surface" role="status">
+    <p class="eyebrow">Movie not found</p>
+    <h1 class="page-heading">We couldn't find that title</h1>
+    <p>
+      There is no movie with ID <strong>{{ movieId() }}</strong>. Check the address or return to the
+      catalogue.
+    </p>
+    <a class="button-link" routerLink="/movies">Browse movies</a>
+  </section>
+}
